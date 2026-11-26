@@ -13,6 +13,7 @@ html, body { margin:0; padding:0; height:100%; background:#0D0C09; overflow:hidd
 #stage { position:relative; width:1920px; height:1080px; transform-origin: center center; box-shadow:0 20px 60px rgba(0,0,0,.4); }
 #stage section { position:absolute; inset:0; width:1920px; height:1080px; display:none; box-sizing:border-box; }
 #stage section.active { display:block; }
+#stage section aside { display:none; }
 :root {
   --ink: #15130E;
   --cream: #F6F2E7;
@@ -211,6 +212,7 @@ table tr.even { background: #EFE9D8; }
 </div>
 </div>
 </div>
+<aside>APRESENTA: BETO (abertura). Apresentar o tema: fechamos mais uma etapa testando e corrigindo bugs no Spring PetClinic. Esse é o terceiro checkpoint da A3.</aside>
 </section>
 
 <section id="agenda" class="light has-footer" data-transition="fade">
@@ -222,19 +224,19 @@ table tr.even { background: #EFE9D8; }
 <h2 class="title">Roteiro da apresentação</h2>
 <div style="margin-top:48px; width:1400px;">
 <div style="display:flex; justify-content:space-between; align-items:center; padding:24px 0; border-bottom:1px solid var(--border);">
-<p style="font-size:30px;"><b style="color:var(--gold-deep); font-family:'JetBrains Mono',monospace;">01</b>&#160;&#160;&#160;Casos de teste e testes automatizados</p>
+<p style="font-size:30px;"><b style="color:var(--gold-deep); font-family:'JetBrains Mono',monospace;">01</b>&#160;&#160;&#160;Abertura e casos de teste</p>
 <p style="font-size:28px; color:var(--muted);">Beto</p>
 </div>
 <div style="display:flex; justify-content:space-between; align-items:center; padding:24px 0; border-bottom:1px solid var(--border);">
-<p style="font-size:30px;"><b style="color:var(--gold-deep); font-family:'JetBrains Mono',monospace;">02</b>&#160;&#160;&#160;Inspeção, métricas e quality decision</p>
+<p style="font-size:30px;"><b style="color:var(--gold-deep); font-family:'JetBrains Mono',monospace;">02</b>&#160;&#160;&#160;Testes automatizados, métricas e quality decision</p>
 <p style="font-size:28px; color:var(--muted);">Ian</p>
 </div>
 <div style="display:flex; justify-content:space-between; align-items:center; padding:24px 0; border-bottom:1px solid var(--border);">
-<p style="font-size:30px;"><b style="color:var(--gold-deep); font-family:'JetBrains Mono',monospace;">03</b>&#160;&#160;&#160;Bug tracking, defect triage e refatoração</p>
+<p style="font-size:30px;"><b style="color:var(--gold-deep); font-family:'JetBrains Mono',monospace;">03</b>&#160;&#160;&#160;Inspeção, bug tracking e refatoração (código)</p>
 <p style="font-size:28px; color:var(--muted);">Samuel</p>
 </div>
 <div style="display:flex; justify-content:space-between; align-items:center; padding:24px 0; border-bottom:1px solid var(--border);">
-<p style="font-size:30px;"><b style="color:var(--gold-deep); font-family:'JetBrains Mono',monospace;">04</b>&#160;&#160;&#160;Cronograma e LinkedIn</p>
+<p style="font-size:30px;"><b style="color:var(--gold-deep); font-family:'JetBrains Mono',monospace;">04</b>&#160;&#160;&#160;Evidências, LinkedIn, cronograma e encerramento</p>
 <p style="font-size:28px; color:var(--muted);">Armando</p>
 </div>
 </div>
@@ -242,6 +244,7 @@ table tr.even { background: #EFE9D8; }
 <p class="footer-text">A3 · 3º Checkpoint · <i>Profa. Cássia Assia</i></p>
 <p class="footer-page"></p>
 </div>
+<aside>APRESENTA: BETO. Mostrar rapidamente o roteiro e quem fala cada parte.</aside>
 </section>
 
 <section id="casos-teste" class="light has-footer" data-transition="fade">
@@ -262,6 +265,7 @@ table tr.even { background: #EFE9D8; }
 <p class="footer-text">A3 · 3º Checkpoint · <i>Profa. Cássia Assia</i></p>
 <p class="footer-page"></p>
 </div>
+<aside>APRESENTA: BETO. Os 3 defeitos que achamos nos testes exploratórios: Owner não salva, Pet Type/Specialty aceitando número e duplicado, Vet duplicado. Passar a palavra pro Ian.</aside>
 </section>
 
 <section id="testes-automatizados" class="light has-footer" data-transition="fade">
@@ -292,35 +296,7 @@ table tr.even { background: #EFE9D8; }
 <p class="footer-text">A3 · 3º Checkpoint · <i>Profa. Cássia Assia</i></p>
 <p class="footer-page"></p>
 </div>
-</section>
-
-<section id="inspecao" class="light has-footer" data-transition="fade">
-<div class="bar-left"></div>
-<div style="position:absolute; right:128px; top:128px;" class="logo-row">
-<img src="assets/logo-uam.png" alt="Universidade Anhembi Morumbi" style="width:280px; height:59px; object-fit:contain;">
-</div>
-<p class="eyebrow">3 · RELATÓRIO DE INSPEÇÃO</p>
-<h2 class="title">NamedEntity sem validação nem unicidade</h2>
-<p class="body-text" style="width:1500px; margin-top:4px;">Code smell do SonarLint na superclasse <b style="color:var(--ink);">NamedEntity</b>, estendida por PetType, Specialty e Vet — explica CT-02 e CT-03 ao mesmo tempo.</p>
-<div style="display:flex; gap:32px; margin-top:36px;">
-<div class="diff-box" style="width:760px;">
-<p style="color:var(--muted-on-dark); font-weight:700; margin-bottom:10px;">ANTES</p>
-<p>@Column(name = "name")</p>
-<p>@NotEmpty</p>
-<p>private String name;</p>
-</div>
-<div class="diff-box" style="width:760px;">
-<p style="color:var(--gold-bright); font-weight:700; margin-bottom:10px;">DEPOIS</p>
-<p style="color:var(--gold-bright);">@Column(name = "name", unique = true)</p>
-<p>@NotEmpty</p>
-<p style="color:var(--gold-bright);">@Pattern(regexp = "^[A-Za-zÀ-ÿ\s]+$")</p>
-<p>private String name;</p>
-</div>
-</div>
-<div class="footer-row">
-<p class="footer-text">A3 · 3º Checkpoint · <i>Profa. Cássia Assia</i></p>
-<p class="footer-page"></p>
-</div>
+<aside>APRESENTA: IAN. Além da suíte nativa, criamos um teste novo (JUnit) focado no defeito de alfanumérico. A suíte inteira roda com 237 testes, 0 falhas, confirmado em duas máquinas da equipe.</aside>
 </section>
 
 <section id="metricas" class="dark has-footer" data-transition="fade">
@@ -350,6 +326,7 @@ table tr.even { background: #EFE9D8; }
 <p class="footer-text on-dark">A3 · 3º Checkpoint · <i>Profa. Cássia Assia</i></p>
 <p class="footer-page on-dark"></p>
 </div>
+<aside>APRESENTA: IAN. Fechar a parte de números: 237 testes, 4 defeitos críticos, 85% de cobertura de instruções no JaCoCo.</aside>
 </section>
 
 <section id="quality-decision" class="light has-footer" data-transition="fade">
@@ -369,6 +346,37 @@ table tr.even { background: #EFE9D8; }
 <p class="footer-text">A3 · 3º Checkpoint · <i>Profa. Cássia Assia</i></p>
 <p class="footer-page"></p>
 </div>
+<aside>APRESENTA: IAN. A decisão é Conditional — base sólida, mas o bug do Owner impede aprovar pra produção. Passar a palavra pro Samuel.</aside>
+</section>
+
+<section id="inspecao" class="light has-footer" data-transition="fade">
+<div class="bar-left"></div>
+<div style="position:absolute; right:128px; top:128px;" class="logo-row">
+<img src="assets/logo-uam.png" alt="Universidade Anhembi Morumbi" style="width:280px; height:59px; object-fit:contain;">
+</div>
+<p class="eyebrow">3 · RELATÓRIO DE INSPEÇÃO</p>
+<h2 class="title">NamedEntity sem validação nem unicidade</h2>
+<p class="body-text" style="width:1500px; margin-top:4px;">Code smell do SonarLint na superclasse <b style="color:var(--ink);">NamedEntity</b>, estendida por PetType, Specialty e Vet — explica CT-02 e CT-03 ao mesmo tempo.</p>
+<div style="display:flex; gap:32px; margin-top:36px;">
+<div class="diff-box" style="width:760px;">
+<p style="color:var(--muted-on-dark); font-weight:700; margin-bottom:10px;">ANTES</p>
+<p>@Column(name = "name")</p>
+<p>@NotEmpty</p>
+<p>private String name;</p>
+</div>
+<div class="diff-box" style="width:760px;">
+<p style="color:var(--gold-bright); font-weight:700; margin-bottom:10px;">DEPOIS</p>
+<p style="color:var(--gold-bright);">@Column(name = "name", unique = true)</p>
+<p>@NotEmpty</p>
+<p style="color:var(--gold-bright);">@Pattern(regexp = "^[A-Za-zÀ-ÿ\s]+$")</p>
+<p>private String name;</p>
+</div>
+</div>
+<div class="footer-row">
+<p class="footer-text">A3 · 3º Checkpoint · <i>Profa. Cássia Assia</i></p>
+<p class="footer-page"></p>
+</div>
+<aside>APRESENTA: SAMUEL. O code smell mais simples que achei no SonarLint: NamedEntity sem validação nem unicidade. Mostrar o antes e depois do código.</aside>
 </section>
 
 <section id="bug-tracking" class="light has-footer" data-transition="fade">
@@ -400,6 +408,7 @@ table tr.even { background: #EFE9D8; }
 <p class="footer-text">A3 · 3º Checkpoint · <i>Profa. Cássia Assia</i></p>
 <p class="footer-page"></p>
 </div>
+<aside>APRESENTA: SAMUEL. Os 3 bugs registrados no Jira, com a prioridade de cada um — Owner é crítica, os outros dois são média.</aside>
 </section>
 
 <section id="refatoracao" class="light has-footer" data-transition="fade">
@@ -429,52 +438,7 @@ table tr.even { background: #EFE9D8; }
 <p class="footer-text">A3 · 3º Checkpoint · <i>Profa. Cássia Assia</i></p>
 <p class="footer-page"></p>
 </div>
-</section>
-
-<section id="evidencias-1" class="light has-footer" data-transition="fade">
-<div class="bar-left"></div>
-<div style="position:absolute; right:128px; top:128px;" class="logo-row">
-<img src="assets/logo-uam.png" alt="Universidade Anhembi Morumbi" style="width:280px; height:59px; object-fit:contain;">
-</div>
-<p class="eyebrow">EVIDÊNCIAS</p>
-<h2 class="title">Cadastros duplicados</h2>
-<div style="display:flex; gap:32px; margin-top:36px;">
-<div style="width:760px;">
-<img src="assets/specialties-cirurgiao-duplicado.jpg" alt="Tela de Specialties mostrando cirurgião cadastrado duas vezes" style="width:760px; height:420px; object-fit:contain; border:1px solid var(--border);">
-<p style="font-size:24px; color:var(--muted); margin-top:12px;"><b style="color:var(--ink);">Specialties:</b> "cirurgião" cadastrado duas vezes.</p>
-</div>
-<div style="width:760px;">
-<img src="assets/veterinarians-ian-furtado-duplicado.jpg" alt="Tela de Veterinarians mostrando Ian Furtado cadastrado duas vezes" style="width:760px; height:420px; object-fit:contain; border:1px solid var(--border);">
-<p style="font-size:24px; color:var(--muted); margin-top:12px;"><b style="color:var(--ink);">Veterinarians:</b> "Ian Furtado" cadastrado duas vezes, mesma especialidade — confirma CT-03.</p>
-</div>
-</div>
-<div class="footer-row">
-<p class="footer-text">A3 · 3º Checkpoint · <i>Profa. Cássia Assia</i></p>
-<p class="footer-page"></p>
-</div>
-</section>
-
-<section id="evidencias-2" class="light has-footer" data-transition="fade">
-<div class="bar-left"></div>
-<div style="position:absolute; right:128px; top:128px;" class="logo-row">
-<img src="assets/logo-uam.png" alt="Universidade Anhembi Morumbi" style="width:280px; height:59px; object-fit:contain;">
-</div>
-<p class="eyebrow">EVIDÊNCIAS</p>
-<h2 class="title">Pet Types e o bug de Owner</h2>
-<div style="display:flex; gap:32px; margin-top:36px;">
-<div style="width:760px;">
-<img src="assets/pet-types-snake-duplicado-e-numerico.jpg" alt="Tela de Pet Types mostrando snake duplicado e snake 123 com número" style="width:760px; height:420px; object-fit:contain; border:1px solid var(--border);">
-<p style="font-size:24px; color:var(--muted); margin-top:12px;"><b style="color:var(--ink);">Pet Types:</b> "snake" duplicado e "snake 123" com número no nome — confirma CT-02.</p>
-</div>
-<div class="card pri-critical" style="width:760px;">
-<h3 class="card-title" style="font-size:28px;">CT-01 — Cadastro de Owner</h3>
-<p>Print pendente: ainda falta capturar a tela do formulário de Owner mostrando a falha ao submeter (ou o erro no console/network).</p>
-</div>
-</div>
-<div class="footer-row">
-<p class="footer-text">A3 · 3º Checkpoint · <i>Profa. Cássia Assia</i></p>
-<p class="footer-page"></p>
-</div>
+<aside>APRESENTA: SAMUEL. Um único fix na superclasse NamedEntity resolve dois bugs ao mesmo tempo. O bug do Owner ainda está em investigação.</aside>
 </section>
 
 <section id="evidencias-3" class="light has-footer" data-transition="fade">
@@ -498,6 +462,55 @@ table tr.even { background: #EFE9D8; }
 <p class="footer-text">A3 · 3º Checkpoint · <i>Profa. Cássia Assia</i></p>
 <p class="footer-page"></p>
 </div>
+<aside>APRESENTA: SAMUEL. Print real do terminal rodando os 237 testes e o diff real do código que apliquei. Passar a palavra pro Armando.</aside>
+</section>
+
+<section id="evidencias-1" class="light has-footer" data-transition="fade">
+<div class="bar-left"></div>
+<div style="position:absolute; right:128px; top:128px;" class="logo-row">
+<img src="assets/logo-uam.png" alt="Universidade Anhembi Morumbi" style="width:280px; height:59px; object-fit:contain;">
+</div>
+<p class="eyebrow">EVIDÊNCIAS</p>
+<h2 class="title">Cadastros duplicados</h2>
+<div style="display:flex; gap:32px; margin-top:36px;">
+<div style="width:760px;">
+<img src="assets/specialties-cirurgiao-duplicado.jpg" alt="Tela de Specialties mostrando cirurgião cadastrado duas vezes" style="width:760px; height:420px; object-fit:contain; border:1px solid var(--border);">
+<p style="font-size:24px; color:var(--muted); margin-top:12px;"><b style="color:var(--ink);">Specialties:</b> "cirurgião" cadastrado duas vezes.</p>
+</div>
+<div style="width:760px;">
+<img src="assets/veterinarians-ian-furtado-duplicado.jpg" alt="Tela de Veterinarians mostrando Ian Furtado cadastrado duas vezes" style="width:760px; height:420px; object-fit:contain; border:1px solid var(--border);">
+<p style="font-size:24px; color:var(--muted); margin-top:12px;"><b style="color:var(--ink);">Veterinarians:</b> "Ian Furtado" cadastrado duas vezes, mesma especialidade — confirma CT-03.</p>
+</div>
+</div>
+<div class="footer-row">
+<p class="footer-text">A3 · 3º Checkpoint · <i>Profa. Cássia Assia</i></p>
+<p class="footer-page"></p>
+</div>
+<aside>APRESENTA: ARMANDO. Os prints confirmando as duplicidades em Specialties e Veterinarians.</aside>
+</section>
+
+<section id="evidencias-2" class="light has-footer" data-transition="fade">
+<div class="bar-left"></div>
+<div style="position:absolute; right:128px; top:128px;" class="logo-row">
+<img src="assets/logo-uam.png" alt="Universidade Anhembi Morumbi" style="width:280px; height:59px; object-fit:contain;">
+</div>
+<p class="eyebrow">EVIDÊNCIAS</p>
+<h2 class="title">Pet Types e o bug de Owner</h2>
+<div style="display:flex; gap:32px; margin-top:36px;">
+<div style="width:760px;">
+<img src="assets/pet-types-snake-duplicado-e-numerico.jpg" alt="Tela de Pet Types mostrando snake duplicado e snake 123 com número" style="width:760px; height:420px; object-fit:contain; border:1px solid var(--border);">
+<p style="font-size:24px; color:var(--muted); margin-top:12px;"><b style="color:var(--ink);">Pet Types:</b> "snake" duplicado e "snake 123" com número no nome — confirma CT-02.</p>
+</div>
+<div class="card pri-critical" style="width:760px;">
+<h3 class="card-title" style="font-size:28px;">CT-01 — Cadastro de Owner</h3>
+<p>Print pendente: ainda falta capturar a tela do formulário de Owner mostrando a falha ao submeter (ou o erro no console/network).</p>
+</div>
+</div>
+<div class="footer-row">
+<p class="footer-text">A3 · 3º Checkpoint · <i>Profa. Cássia Assia</i></p>
+<p class="footer-page"></p>
+</div>
+<aside>APRESENTA: ARMANDO. O print de Pet Types confirmando CT-02, e o aviso de que o print do bug de Owner (CT-01) ainda está pendente.</aside>
 </section>
 
 <section id="linkedin" class="light has-footer" data-transition="fade">
@@ -520,6 +533,7 @@ table tr.even { background: #EFE9D8; }
 <p class="footer-text">A3 · 3º Checkpoint · <i>Profa. Cássia Assia</i></p>
 <p class="footer-page"></p>
 </div>
+<aside>APRESENTA: ARMANDO. O post publicado no LinkedIn sobre esse checkpoint.</aside>
 </section>
 
 <section id="cronograma" class="light has-footer" data-transition="fade">
@@ -541,6 +555,7 @@ table tr.even { background: #EFE9D8; }
 <p class="footer-text">A3 · 3º Checkpoint · <i>Profa. Cássia Assia</i></p>
 <p class="footer-page"></p>
 </div>
+<aside>APRESENTA: ARMANDO. As próximas atividades até a Entrega Final, com responsável e status de cada uma.</aside>
 </section>
 
 <section id="closing" class="dark" data-transition="fade">
@@ -560,6 +575,7 @@ table tr.even { background: #EFE9D8; }
 <p class="team-item">Alberto da Silva · Armando José Martins Júnior · Ian Furtado · Samuel Guimarães Gonçalves</p>
 </div>
 </div>
+<aside>APRESENTA: ARMANDO. Fechar com o resumo: fix aplicado, suíte validada, falta resolver o bug de Owner. Abrir para perguntas.</aside>
 </section>
 
 </div></div>
