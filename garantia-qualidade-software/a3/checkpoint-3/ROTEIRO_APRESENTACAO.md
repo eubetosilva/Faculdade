@@ -13,22 +13,22 @@
 > Além da suíte nativa, criamos um teste novo (JUnit) focado no defeito de alfanumérico. A suíte inteira roda com 237 testes, 0 falhas, confirmado em duas máquinas da equipe.
 
 **Slide 5 — Relatório de Métricas** (Ian)
-> Fechar a parte de números: 237 testes, 3 defeitos críticos, 85% de cobertura de instruções no JaCoCo.
+> Fechar a parte de números: 237 testes, 3 defeitos confirmados, 85% de cobertura de instruções no JaCoCo.
 
 **Slide 6 — Quality Decision** (Ian)
 > A decisão é Conditional — base sólida, mas o bug do Owner impede aprovar pra produção. Passar a palavra pro Samuel.
 
 **Slide 7 — Relatório de Inspeção** (Samuel)
-> O problema mais simples que encontrei na inspeção de código: NamedEntity sem validação nem unicidade. Mostrar o antes e depois do código.
+> Na etapa de inspeção de código, o ponto mais direto que identificamos está na superclasse NamedEntity, que é herdada por PetType, Specialty e Vet. No código antes, o atributo name tinha apenas @Column(name = "name") e @NotEmpty — isso garantia apenas que o campo não fosse enviado vazio, mas permitia cadastrar números e registros repetidos. Na versão depois, adicionamos unique = true na anotação @Column para garantir a unicidade no banco de dados e incluímos o @Pattern com uma expressão regular que aceita apenas letras e espaços, bloqueando caracteres alfanuméricos.
 
 **Slide 8 — Bug Tracking + Defect Triage** (Samuel)
-> Os 3 bugs registrados no Jira, com a prioridade de cada um — Owner é crítica, os outros dois são média.
+> A partir dos testes, registramos 3 cartões no board do Jira seguindo o fluxo de triagem: Novo, Em Análise, Em Correção, Em Verificação e Fechado ou Adiado. O BUG-CP3-01, que é a falha bloqueante no cadastro de Owner, foi classificado com prioridade Crítica/Máxima e já está em correção. Já o BUG-CP3-02, de Pet Type aceitando números e duplicidade, e o BUG-CP3-03, de cadastro duplicado de veterinários, ficaram com prioridade Média e seguem em análise.
 
 **Slide 9 — Refatoração** (Samuel)
-> Um único fix na superclasse NamedEntity resolve dois bugs ao mesmo tempo. O bug do Owner ainda está em investigação.
+> O ganho arquitetural dessa refatoração é que uma única alteração na superclasse NamedEntity resolve dois defeitos ao mesmo tempo: tanto o CT-02, de PetType e Specialty, quanto o CT-03, de veterinários duplicados, já que todas essas entidades estendem essa classe. Quanto ao CT-01, no cadastro de Owner, a causa raiz ainda não foi isolada, então o próximo passo é reproduzir a requisição acompanhando os logs do backend.
 
 **Slide 10 — Evidências — Build e Fix Reais** (Samuel)
-> Print real do terminal rodando os 237 testes e o diff real do código que apliquei. Passar a palavra pro Armando.
+> Aqui temos as evidências reais da execução em terminal. À esquerda, o comando mvn test rodando toda a suíte com 237 testes e zero falhas, resultando em BUILD SUCCESS — resultado validado em duas máquinas da equipe. À direita, o git diff mostrando o fix aplicado de fato no arquivo NamedEntity.java com o @Pattern e o unique = true. Com isso, passo a palavra para o Armando.
 
 **Slide 11 — Evidências — Cadastros Duplicados** (Armando)
 > Os prints confirmando as duplicidades em Specialties e Veterinarians.
