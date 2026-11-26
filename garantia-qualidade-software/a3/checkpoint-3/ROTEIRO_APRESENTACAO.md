@@ -13,13 +13,13 @@
 > Além da suíte nativa, criamos um teste novo (JUnit) focado no defeito de alfanumérico. A suíte inteira roda com 237 testes, 0 falhas, confirmado em duas máquinas da equipe.
 
 **Slide 5 — Relatório de Métricas** (Ian)
-> Fechar a parte de números: 237 testes, 4 defeitos críticos, 85% de cobertura de instruções no JaCoCo.
+> Fechar a parte de números: 237 testes, 3 defeitos críticos, 85% de cobertura de instruções no JaCoCo.
 
 **Slide 6 — Quality Decision** (Ian)
 > A decisão é Conditional — base sólida, mas o bug do Owner impede aprovar pra produção. Passar a palavra pro Samuel.
 
 **Slide 7 — Relatório de Inspeção** (Samuel)
-> O code smell mais simples que achei no SonarLint: NamedEntity sem validação nem unicidade. Mostrar o antes e depois do código.
+> O problema mais simples que encontrei na inspeção de código: NamedEntity sem validação nem unicidade. Mostrar o antes e depois do código.
 
 **Slide 8 — Bug Tracking + Defect Triage** (Samuel)
 > Os 3 bugs registrados no Jira, com a prioridade de cada um — Owner é crítica, os outros dois são média.

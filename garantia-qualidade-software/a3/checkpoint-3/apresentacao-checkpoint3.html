@@ -312,9 +312,9 @@ table tr.even { background: #EFE9D8; }
 <p class="stat-label" style="margin-top:16px;">testes automatizados executados, 0 falhas (BUILD SUCCESS)</p>
 </div>
 <div style="width:420px;">
-<p class="stat-num critical">4</p>
+<p class="stat-num critical">3</p>
 <div class="stat-rule critical"></div>
-<p class="stat-label" style="margin-top:16px;">defeitos críticos/altos (1 bloqueante + 3 de integridade)</p>
+<p class="stat-label" style="margin-top:16px;">defeitos críticos/altos (1 bloqueante + 2 de integridade)</p>
 </div>
 <div style="width:420px;">
 <p class="stat-num">85%</p>
@@ -326,7 +326,7 @@ table tr.even { background: #EFE9D8; }
 <p class="footer-text on-dark">A3 · 3º Checkpoint · <i>Profa. Cássia Assia</i></p>
 <p class="footer-page on-dark"></p>
 </div>
-<aside>APRESENTA: IAN. Fechar a parte de números: 237 testes, 4 defeitos críticos, 85% de cobertura de instruções no JaCoCo.</aside>
+<aside>APRESENTA: IAN. Fechar a parte de números: 237 testes, 3 defeitos críticos, 85% de cobertura de instruções no JaCoCo.</aside>
 </section>
 
 <section id="quality-decision" class="light has-footer" data-transition="fade">
@@ -356,7 +356,7 @@ table tr.even { background: #EFE9D8; }
 </div>
 <p class="eyebrow">3 · RELATÓRIO DE INSPEÇÃO</p>
 <h2 class="title">NamedEntity sem validação nem unicidade</h2>
-<p class="body-text" style="width:1500px; margin-top:4px;">Code smell do SonarLint na superclasse <b style="color:var(--ink);">NamedEntity</b>, estendida por PetType, Specialty e Vet — explica CT-02 e CT-03 ao mesmo tempo.</p>
+<p class="body-text" style="width:1500px; margin-top:4px;">Problema encontrado na inspeção de código na superclasse <b style="color:var(--ink);">NamedEntity</b>, estendida por PetType, Specialty e Vet — explica CT-02 e CT-03 ao mesmo tempo.</p>
 <div style="display:flex; gap:32px; margin-top:36px;">
 <div class="diff-box" style="width:760px;">
 <p style="color:var(--muted-on-dark); font-weight:700; margin-bottom:10px;">ANTES</p>
@@ -368,7 +368,7 @@ table tr.even { background: #EFE9D8; }
 <p style="color:var(--gold-bright); font-weight:700; margin-bottom:10px;">DEPOIS</p>
 <p style="color:var(--gold-bright);">@Column(name = "name", unique = true)</p>
 <p>@NotEmpty</p>
-<p style="color:var(--gold-bright);">@Pattern(regexp = "^[A-Za-zÀ-ÿ\s]+$")</p>
+<p style="color:var(--gold-bright);">@Pattern(regexp = "^[A-Za-zÀ-ÿ\\s]+$")</p>
 <p>private String name;</p>
 </div>
 </div>
@@ -376,7 +376,7 @@ table tr.even { background: #EFE9D8; }
 <p class="footer-text">A3 · 3º Checkpoint · <i>Profa. Cássia Assia</i></p>
 <p class="footer-page"></p>
 </div>
-<aside>APRESENTA: SAMUEL. O code smell mais simples que achei no SonarLint: NamedEntity sem validação nem unicidade. Mostrar o antes e depois do código.</aside>
+<aside>APRESENTA: SAMUEL. O problema mais simples que encontrei na inspeção de código: NamedEntity sem validação nem unicidade. Mostrar o antes e depois do código.</aside>
 </section>
 
 <section id="bug-tracking" class="light has-footer" data-transition="fade">
@@ -546,8 +546,8 @@ table tr.even { background: #EFE9D8; }
 <table style="margin-top:44px;">
 <tr class="head"><th style="width:46%;">Atividade</th><th style="width:22%;">Responsável</th><th style="width:16%;">Data</th><th style="width:16%;">Status</th></tr>
 <tr class="odd"><td>Isolar causa raiz do bug de Owner</td><td>Ian Furtado</td><td>26/11</td><td style="color:var(--amber); font-weight:700;">Em dev.</td></tr>
-<tr class="even"><td>Implementar fix em NamedEntity + unicidade</td><td>Samuel / Beto</td><td>a definir</td><td style="color:var(--muted);">Pendente</td></tr>
-<tr class="odd"><td>Rodar suíte completa + relatório JaCoCo</td><td>Beto</td><td>a definir</td><td style="color:var(--muted);">Pendente</td></tr>
+<tr class="even"><td>Implementar fix em NamedEntity + unicidade</td><td>Samuel / Beto</td><td>26/11</td><td style="color:#2E6B24; font-weight:700;">Concluído</td></tr>
+<tr class="odd"><td>Rodar suíte completa + relatório JaCoCo</td><td>Beto</td><td>26/11</td><td style="color:#2E6B24; font-weight:700;">Concluído</td></tr>
 <tr class="even"><td>Corrigir bug de Owner</td><td>Samuel</td><td>a definir</td><td style="color:var(--muted);">Pendente</td></tr>
 <tr class="odd"><td>Consolidar Relatório Final + Apresentação</td><td>Armando</td><td>a definir</td><td style="color:var(--muted);">Pendente</td></tr>
 </table>
