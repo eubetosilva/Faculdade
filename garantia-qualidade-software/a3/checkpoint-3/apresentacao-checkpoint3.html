@@ -356,7 +356,7 @@ table tr.even { background: #EFE9D8; }
 </div>
 <p class="eyebrow">3 · RELATÓRIO DE INSPEÇÃO</p>
 <h2 class="title">NamedEntity sem validação nem unicidade</h2>
-<p class="body-text" style="width:1500px; margin-top:4px;">Falha de validação identificada na inspeção da superclasse <b style="color:var(--ink);">NamedEntity</b>, estendida por PetType, Specialty e Vet — explica CT-02 e CT-03 ao mesmo tempo.</p>
+<p class="body-text" style="width:1500px; margin-top:4px;">Falha de validação identificada na inspeção da superclasse <b style="color:var(--ink);">NamedEntity</b>, estendida por PetType e Specialty — explica o CT-02. Vet não estende NamedEntity (CT-03 segue em aberto).</p>
 <div style="display:flex; gap:32px; margin-top:36px;">
 <div class="diff-box" style="width:760px;">
 <p style="color:var(--muted-on-dark); font-weight:700; margin-bottom:10px;">ANTES</p>
@@ -376,7 +376,7 @@ table tr.even { background: #EFE9D8; }
 <p class="footer-text">A3 · 3º Checkpoint · <i>Profa. Cássia Assia</i></p>
 <p class="footer-page"></p>
 </div>
-<aside>APRESENTA: SAMUEL. Na etapa de inspeção de código, o ponto mais direto que identificamos está na superclasse NamedEntity, que é herdada por PetType, Specialty e Vet. No código antes, o atributo name tinha apenas @Column(name = "name") e @NotEmpty — isso garantia apenas que o campo não fosse enviado vazio, mas permitia cadastrar números e registros repetidos. Na versão depois, adicionamos unique = true na anotação @Column para garantir a unicidade no banco de dados e incluímos o @Pattern com uma expressão regular que aceita apenas letras e espaços, bloqueando caracteres alfanuméricos.</aside>
+<aside>APRESENTA: SAMUEL. Na etapa de inspeção de código, o ponto mais direto que identificamos está na superclasse NamedEntity, que é herdada por PetType e Specialty. No código antes, o atributo name tinha apenas @Column(name = "name") e @NotEmpty — isso garantia apenas que o campo não fosse enviado vazio, mas permitia cadastrar números e registros repetidos. Na versão depois, adicionamos unique = true na anotação @Column para garantir a unicidade no banco de dados e incluímos o @Pattern com uma expressão regular que aceita apenas letras e espaços, bloqueando caracteres alfanuméricos. Vale destacar que Vet não estende NamedEntity — ele estende Person, então essa correção não resolve a duplicidade de veterinários, que segue em aberto.</aside>
 </section>
 
 <section id="bug-tracking" class="light has-footer" data-transition="fade">
@@ -417,14 +417,18 @@ table tr.even { background: #EFE9D8; }
 <img src="assets/logo-uam.png" alt="Universidade Anhembi Morumbi" style="width:280px; height:59px; object-fit:contain;">
 </div>
 <p class="eyebrow">5 · REFATORAÇÃO</p>
-<h2 class="title">Um fix na superclasse resolve dois defeitos</h2>
+<h2 class="title">Um fix resolve o CT-02 — Vet segue em aberto</h2>
 <div style="margin-top:36px; width:1550px;">
-<div class="step-row" style="margin-bottom:20px; gap:20px;">
+<div class="step-row" style="margin-bottom:16px; gap:20px;">
 <p class="step-num">1</p>
-<p class="step-text" style="width:1450px;"><b style="color:var(--ink);">NamedEntity.java:</b> @Column(unique=true) + @Pattern no campo name — como PetType, Specialty e Vet estendem essa classe, corrige formato e duplicidade (CT-02/CT-03) de uma vez.</p>
+<p class="step-text" style="width:1450px;"><b style="color:var(--ink);">NamedEntity.java:</b> @Column(unique=true) + @Pattern no campo name — como PetType e Specialty estendem essa classe, corrige formato e duplicidade do CT-02.</p>
+</div>
+<div class="step-row" style="margin-bottom:16px; gap:20px;">
+<p class="step-num">2</p>
+<p class="step-text" style="width:1450px;"><b style="color:var(--ink);">Vet (CT-03, ainda aberto):</b> Vet estende Person, não NamedEntity — o nome vem de firstName/lastName, sem restrição de unicidade. Próximo passo: adicionar essa restrição em Person.</p>
 </div>
 <div class="step-row" style="gap:20px;">
-<p class="step-num">2</p>
+<p class="step-num">3</p>
 <p class="step-text" style="width:1450px;"><b style="color:var(--ink);">Owner (CT-01):</b> causa ainda não isolada — próximo passo é reproduzir o cadastro com o log do backend aberto.</p>
 </div>
 </div>
@@ -432,13 +436,13 @@ table tr.even { background: #EFE9D8; }
 <tr class="head"><th style="width:28%;">Defeito</th><th style="width:36%;">Antes</th><th style="width:36%;">Depois (esperado)</th></tr>
 <tr class="odd"><td>CT-01 — Owner</td><td>Falha bloqueante</td><td>Em investigação</td></tr>
 <tr class="even"><td>CT-02 — PetType/Specialty</td><td>Aceita números e nomes repetidos</td><td>Rejeita formato + unicidade no banco</td></tr>
-<tr class="odd"><td>CT-03 — Vet duplicado</td><td>Cria registro duplicado</td><td>Rejeita duplicidade (unique = true)</td></tr>
+<tr class="odd"><td>CT-03 — Vet duplicado</td><td>Cria registro duplicado</td><td>Ainda em aberto (Vet estende Person, não NamedEntity)</td></tr>
 </table>
 <div class="footer-row">
 <p class="footer-text">A3 · 3º Checkpoint · <i>Profa. Cássia Assia</i></p>
 <p class="footer-page"></p>
 </div>
-<aside>APRESENTA: SAMUEL. O ganho arquitetural dessa refatoração é que uma única alteração na superclasse NamedEntity resolve dois defeitos ao mesmo tempo: tanto o CT-02, de PetType e Specialty, quanto o CT-03, de veterinários duplicados, já que todas essas entidades estendem essa classe. Quanto ao CT-01, no cadastro de Owner, a causa raiz ainda não foi isolada, então o próximo passo é reproduzir a requisição acompanhando os logs do backend.</aside>
+<aside>APRESENTA: SAMUEL. Essa refatoração resolve o CT-02, de PetType e Specialty, porque as duas estendem NamedEntity. Importante ser transparente aqui: o CT-03, de veterinários duplicados, não é resolvido por esse fix, porque Vet estende Person, não NamedEntity — o nome do veterinário vem de firstName e lastName, campos que não têm nenhuma restrição de unicidade. O próximo passo é levar essa mesma validação para a classe Person. Quanto ao CT-01, no cadastro de Owner, a causa raiz ainda não foi isolada, então o próximo passo é reproduzir a requisição acompanhando os logs do backend.</aside>
 </section>
 
 <section id="evidencias-3" class="light has-footer" data-transition="fade">
@@ -546,10 +550,11 @@ table tr.even { background: #EFE9D8; }
 <table style="margin-top:44px;">
 <tr class="head"><th style="width:46%;">Atividade</th><th style="width:22%;">Responsável</th><th style="width:16%;">Data</th><th style="width:16%;">Status</th></tr>
 <tr class="odd"><td>Isolar causa raiz do bug de Owner</td><td>Ian Furtado</td><td>26/11</td><td style="color:var(--amber); font-weight:700;">Em dev.</td></tr>
-<tr class="even"><td>Implementar fix em NamedEntity + unicidade</td><td>Samuel</td><td>26/11</td><td style="color:#39502C; font-weight:700;">Concluído</td></tr>
+<tr class="even"><td>Implementar fix em NamedEntity + unicidade (CT-02)</td><td>Samuel</td><td>26/11</td><td style="color:#39502C; font-weight:700;">Concluído</td></tr>
 <tr class="odd"><td>Rodar suíte completa + relatório JaCoCo</td><td>Beto</td><td>26/11</td><td style="color:#39502C; font-weight:700;">Concluído</td></tr>
-<tr class="even"><td>Corrigir bug de Owner</td><td>Samuel</td><td>a definir</td><td style="color:var(--muted);">Pendente</td></tr>
-<tr class="odd"><td>Consolidar Relatório Final + Apresentação</td><td>Armando</td><td>a definir</td><td style="color:var(--muted);">Pendente</td></tr>
+<tr class="even"><td>Corrigir bug de Owner (CT-01)</td><td>Samuel</td><td>a definir</td><td style="color:var(--muted);">Pendente</td></tr>
+<tr class="odd"><td>Unicidade em Person p/ Vet duplicado (CT-03)</td><td>Samuel</td><td>a definir</td><td style="color:var(--muted);">Pendente</td></tr>
+<tr class="even"><td>Consolidar Relatório Final + Apresentação</td><td>Armando</td><td>a definir</td><td style="color:var(--muted);">Pendente</td></tr>
 </table>
 <div class="footer-row">
 <p class="footer-text">A3 · 3º Checkpoint · <i>Profa. Cássia Assia</i></p>

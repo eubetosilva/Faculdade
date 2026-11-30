@@ -42,7 +42,7 @@ Script completo, slide a slide, pra ler e treinar antes da apresentação. Fala 
 
 ## Slide 7 — Relatório de Inspeção (SAMUEL)
 
-> "Valeu, Ian. Na etapa de inspeção de código, o ponto mais direto que a gente identificou está numa classe chamada NamedEntity, que é uma superclasse herdada por três entidades: PetType, Specialty e Vet. No código antes da correção, o atributo name dessa classe tinha só duas anotações: @Column(name = "name") e @NotEmpty. Isso garantia só que o campo não fosse enviado vazio, mas não impedia que alguém cadastrasse números no nome, nem impedia nomes repetidos. Na versão depois, a gente adicionou unique = true direto na anotação @Column, pra garantir a unicidade no banco de dados, e incluiu também um @Pattern com uma expressão regular que aceita só letras e espaços, bloqueando qualquer caractere numérico ou especial."
+> "Valeu, Ian. Na etapa de inspeção de código, o ponto mais direto que a gente identificou está numa classe chamada NamedEntity, que é uma superclasse herdada por PetType e Specialty. No código antes da correção, o atributo name dessa classe tinha só duas anotações: @Column(name = "name") e @NotEmpty. Isso garantia só que o campo não fosse enviado vazio, mas não impedia que alguém cadastrasse números no nome, nem impedia nomes repetidos. Na versão depois, a gente adicionou unique = true direto na anotação @Column, pra garantir a unicidade no banco de dados, e incluiu também um @Pattern com uma expressão regular que aceita só letras e espaços, bloqueando qualquer caractere numérico ou especial. Uma coisa importante: o Vet não estende NamedEntity, ele estende Person — então essa correção não cobre a duplicidade de veterinários, que é um caso à parte."
 
 ---
 
@@ -54,7 +54,7 @@ Script completo, slide a slide, pra ler e treinar antes da apresentação. Fala 
 
 ## Slide 9 — Refatoração (SAMUEL)
 
-> "O ganho dessa refatoração é justamente que uma única alteração na superclasse NamedEntity resolve dois defeitos ao mesmo tempo: tanto o CT-02, de Pet Type e Specialty, quanto o CT-03, de veterinário duplicado — porque as três entidades estendem essa mesma classe. Já o CT-01, do cadastro de Owner, é um caso à parte: a causa raiz ainda não foi isolada, então o próximo passo da equipe é reproduzir o cadastro acompanhando os logs do backend em tempo real, pra entender exatamente onde a requisição está falhando."
+> "O ganho dessa refatoração é que uma única alteração na superclasse NamedEntity resolve o CT-02, de Pet Type e Specialty, já que as duas estendem essa classe. Preciso ser transparente num ponto: o CT-03, de veterinário duplicado, não é resolvido por esse fix. O Vet estende uma classe diferente, chamada Person, e o nome dele vem de firstName e lastName — campos que não têm nenhuma restrição de unicidade hoje. O próximo passo pra esse caso é levar essa mesma validação pra Person. Já o CT-01, do cadastro de Owner, é outro caso à parte: a causa raiz ainda não foi isolada, então o próximo passo da equipe é reproduzir o cadastro acompanhando os logs do backend em tempo real, pra entender exatamente onde a requisição está falhando."
 
 ---
 
